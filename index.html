@@ -75,27 +75,33 @@
   h2 { font-size: 1.7rem; margin: 0 0 32px; letter-spacing: -0.01em; }
 
   /* 소개 */
-  .intro-grid {
+  .intro-text p { color: var(--muted); margin: 0 0 14px; max-width: 640px; }
+
+  /* 스크린샷 */
+  .screenshot-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 40px;
-    align-items: start;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 32px;
   }
-  .intro-grid p { color: var(--muted); margin: 0 0 14px; }
-  .feature-list {
-    list-style: none;
-    margin: 0; padding: 0;
-    display: flex; flex-direction: column; gap: 14px;
-  }
-  .feature-list li {
-    background: var(--bg);
+  .screenshot-card {
+    background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 0.92rem;
+    border-radius: 16px;
+    overflow: hidden;
   }
-  .feature-list li strong { display: block; margin-bottom: 2px; }
-  .feature-list li span { color: var(--muted); font-size: 0.85rem; }
+  .screenshot-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 420 / 650;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .screenshot-card .caption { padding: 14px 16px; }
+  .screenshot-card h3 { font-size: 0.92rem; margin: 0 0 4px; }
+  .screenshot-card p { font-size: 0.8rem; color: var(--muted); margin: 0; }
 
   /* 기술 스택 */
   .stack-grid {
@@ -164,8 +170,8 @@
   @media (max-width: 720px) {
     .hero { padding: 72px 20px 56px; }
     .hero h1 { font-size: 2.1rem; }
-    .intro-grid { grid-template-columns: 1fr; }
     .stack-grid { grid-template-columns: 1fr; }
+    .screenshot-grid { grid-template-columns: repeat(2, 1fr); }
     .trouble-row { grid-template-columns: 64px 1fr; }
   }
 </style>
@@ -190,17 +196,40 @@
   <div class="wrap">
     <div class="section-label">Overview</div>
     <h2>프로젝트 소개</h2>
-    <div class="intro-grid">
-      <div>
-        <p>아지트는 친한 사람들끼리만 모여 소식을 나누는 <strong>초대 기반 비공개 그룹 커뮤니티</strong>예요. 불특정 다수에게 공개되는 기존 SNS와 달리, 초대받은 사람만 들어올 수 있는 작은 공간(아지트) 단위로 운영돼요.</p>
-        <p>기획, 백엔드/프론트엔드 개발, 인프라 구축, 배포 자동화, 운영 비용 최적화까지 전 과정을 혼자 진행했어요. 실제 지인들과 사용하면서 나온 피드백을 바탕으로 기능을 계속 다듬고 있어요.</p>
+    <div class="intro-text">
+      <p>아지트는 친한 사람들끼리만 모여 소식을 나누는 <strong>초대 기반 비공개 그룹 커뮤니티</strong>예요. 불특정 다수에게 공개되는 기존 SNS와 달리, 초대받은 사람만 들어올 수 있는 작은 공간(아지트) 단위로 운영돼요.</p>
+      <p>기획, 백엔드/프론트엔드 개발, 인프라 구축, 배포 자동화, 운영 비용 최적화까지 전 과정을 혼자 진행했어요. 실제 지인들과 사용하면서 나온 피드백을 바탕으로 기능을 계속 다듬고 있어요.</p>
+    </div>
+
+    <div class="screenshot-grid">
+      <div class="screenshot-card">
+        <img src="images/login.png" alt="카카오 로그인 화면" />
+        <div class="caption">
+          <h3>카카오 로그인</h3>
+          <p>간편가입/로그인, 로그아웃 시 카카오 세션까지 함께 종료</p>
+        </div>
       </div>
-      <ul class="feature-list">
-        <li><strong>카카오 로그인</strong><span>간편가입/로그인, 로그아웃 시 카카오 세션까지 함께 종료</span></li>
-        <li><strong>초대 기반 그룹(아지트)</strong><span>초대 링크로만 가입 신청, 아지트장 승인제</span></li>
-        <li><strong>글 / 투표 / 약속 장소</strong><span>카카오맵 연동으로 지도에서 직접 약속 장소 선택</span></li>
-        <li><strong>댓글 / 좋아요 / 공유</strong><span>피드형 UI, 대댓글 지원</span></li>
-      </ul>
+      <div class="screenshot-card">
+        <img src="images/groups.png" alt="내 아지트 목록 화면" />
+        <div class="caption">
+          <h3>초대 기반 그룹(아지트)</h3>
+          <p>초대 링크로만 가입 신청, 아지트장 승인제</p>
+        </div>
+      </div>
+      <div class="screenshot-card">
+        <img src="images/write.png" alt="글쓰기 탭 화면" />
+        <div class="caption">
+          <h3>글 / 투표 / 약속 장소</h3>
+          <p>탭 하나로 글쓰기, 투표, 약속 장소 등록까지</p>
+        </div>
+      </div>
+      <div class="screenshot-card">
+        <img src="images/post-location.png" alt="약속 장소 게시글 상세 화면" />
+        <div class="caption">
+          <h3>댓글 / 좋아요 / 공유</h3>
+          <p>카카오맵 연동 약속 장소와 피드형 댓글·좋아요</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
