@@ -107,7 +107,7 @@
   /* 기술 스택 */
   .stack-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 20px;
   }
   .stack-card {
@@ -315,6 +315,19 @@
         </div>
         <p class="stack-note">↳ 개발 속도와 생산성 향상 목적. 프로젝트 방향, 아키텍처, 보안·비용 판단은 직접 결정</p>
         <a href="ai.html" class="stack-detail-link">기술 상세 보기 →</a>
+      </div>
+      <div class="stack-card">
+        <h3>모바일 앱 (개발 예정)</h3>
+        <div class="stack-tags stack-tags-past">
+          <span class="tag tag-past">Capacitor</span>
+          <span class="tag tag-past">Firebase Cloud Messaging</span>
+          <span class="tag tag-past">APNs</span>
+          <span class="tag tag-past">Android Studio</span>
+          <span class="tag tag-past">Xcode</span>
+        </div>
+        <p class="stack-note">↳ 기존 웹 코드를 재사용해 Android/iOS 앱으로 확장 예정. 실제 개발 진행에 따라 변경될 수 있음</p>
+        <p class="stack-note">↳ Android는 비공개 테스트 진행 중 (테스터 14명, 14일)</p>
+        <a href="mobile.html" class="stack-detail-link">기술 상세 보기 →</a>
       </div>
     </div>
   </div>

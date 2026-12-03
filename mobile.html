@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>아지트 | 모바일 앱 (개발 예정)</title>
+<style>
+  :root {
+    --accent: #ca8a04;
+    --accent-dark: #a56e03;
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #6b7280;
+    --border: #e7e4dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  .top {
+    padding: 48px 24px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #fff8e6 0%, var(--bg) 100%);
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.85rem; color: var(--muted); text-decoration: none;
+    margin-bottom: 18px;
+  }
+  .back-link:hover { color: var(--text); }
+  .top h1 { font-size: 1.9rem; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .top p.lead { color: var(--muted); margin: 0; max-width: 600px; }
+
+  .notice {
+    margin-top: 16px;
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px dashed #d6b35c;
+    color: var(--accent-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  section.tech-section { padding: 48px 24px; border-bottom: 1px solid var(--border); }
+  section.tech-section:last-of-type { border-bottom: none; }
+
+  .tech-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: 0.85rem; font-weight: 700;
+    margin-right: 10px; flex-shrink: 0;
+  }
+  .tech-title { display: flex; align-items: center; font-size: 1.3rem; margin: 0 0 18px; }
+  .tech-section p { color: var(--muted); margin: 0 0 12px; max-width: 680px; }
+  .tech-section p:last-child { margin-bottom: 0; }
+  .tech-section strong { color: var(--text); }
+
+  .code-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .code-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #f1efe8;
+    color: var(--text);
+  }
+
+  .status-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .status-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .status-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .status-dot.in-progress { background: var(--accent); }
+  .status-dot.pending { background: #d0ccc1; }
+  .status-item .platform { font-weight: 700; margin-right: 6px; }
+  .status-item p { margin: 2px 0 0; }
+
+  footer { padding: 48px 24px 64px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+  footer a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 720px) {
+    .top { padding: 40px 20px 28px; }
+    .top h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="back-link" href="index.html">← 포트폴리오로 돌아가기</a>
+    <h1>모바일 앱 (개발 예정)</h1>
+    <p class="lead">웹 서비스를 Android/iOS 앱으로 확장하기 위해 검토 중인 기술 스택입니다.</p>
+    <span class="notice">아직 개발 전 단계이며, 실제 진행하며 변경될 수 있습니다</span>
+  </div>
+</div>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">1</span>왜 Capacitor인가</h2>
+    <p>네이티브 앱을 처음부터 새로 만드는 대신, 이미 완성된 React 웹 코드를 재사용해 Android와 iOS 앱으로 감싸는 방식을 검토하고 있습니다. <strong>Capacitor</strong>를 사용하면 하나의 웹 코드베이스로 두 플랫폼을 동시에 대응할 수 있고, 카메라·푸시 알림 같은 네이티브 기능도 플러그인으로 확장할 수 있습니다.</p>
+    <div class="code-tags">
+      <span class="code-tag">Capacitor</span>
+      <span class="code-tag">React (기존 웹 코드 재사용)</span>
+    </div>
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">2</span>푸시 알림</h2>
+    <p>Android는 <strong>Firebase Cloud Messaging(FCM)</strong>, iOS는 <strong>APNs(Apple Push Notification service)</strong>를 통해 푸시 알림을 구현할 계획입니다. 이전에 웹 푸시로 시도했을 때 브라우저별 지원 차이(삼성 인터넷 미지원 등)로 한계가 있었는데, 네이티브 앱에서는 이 문제를 해결할 수 있을 것으로 예상합니다.</p>
+    <div class="code-tags">
+      <span class="code-tag">Firebase Cloud Messaging</span>
+      <span class="code-tag">APNs</span>
+    </div>
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">3</span>현재 진행 상황</h2>
+    <div class="status-list">
+      <div class="status-item">
+        <span class="status-dot in-progress"></span>
+        <div><span class="platform">Android</span>구글 플레이 개발자 등록을 마치고, 정식 출시 전 필수 절차인 <strong>비공개 테스트(테스터 14명, 14일)</strong>를 진행하고 있습니다.</div>
+      </div>
+      <div class="status-item">
+        <span class="status-dot pending"></span>
+        <div><span class="platform">iOS</span>아직 착수 전이며, Android 쪽이 안정화된 뒤 진행할 예정입니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><a href="index.html">← 포트폴리오로 돌아가기</a> · 아지트 — <a href="https://www.myazit.com" target="_blank" rel="noopener">myazit.com</a></p>
+</footer>
+
+</body>
+</html>
