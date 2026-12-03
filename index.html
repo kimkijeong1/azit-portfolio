@@ -337,6 +337,13 @@
         <div class="trouble-row"><div class="k">결과</div><div class="v">구조 전환 직후 일일 비용이 약 28% 절감됨 (실측 기준)</div></div>
       </div>
 
+      <div class="trouble-card">
+        <h3><span class="num">4</span>EC2 인스턴스 사이징 — 배포 중 메모리 부족으로 서버 다운</h3>
+        <div class="trouble-row"><div class="k">문제</div><div class="v">t3.micro(1GB)로 운영하던 중, 블루그린 배포 시 기존 컨테이너와 새 컨테이너가 잠깐 동시에 떠 있는 구간에서 메모리가 부족해져 서버 자체가 응답 불가 상태에 빠짐</div></div>
+        <div class="trouble-row"><div class="k">해결</div><div class="v">각 컨테이너에 Docker --memory 500m 제한을 걸어 JVM이 그 한도 안에서만 힙을 사용하도록 강제. 인스턴스도 t3.micro에서 t3a.small로 업그레이드하면서, 같은 가격대인 t3.small(Intel) 대신 AMD 기반 t3a.small(약 10% 저렴)을 선택. 더 저렴한 Graviton 기반 t4g.small은 ARM 아키텍처라 Docker 이미지를 arm64용으로 다시 빌드해야 하는 리스크가 있어 제외</div></div>
+        <div class="trouble-row"><div class="k">결과</div><div class="v">배포 중 메모리 부족으로 서버가 다운되는 문제 없이 안정적으로 운영 중이며, 기존 빌드 환경을 그대로 유지하면서 컴퓨팅 비용도 절감</div></div>
+      </div>
+
     </div>
   </div>
 </section>
