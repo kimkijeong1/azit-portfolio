@@ -153,8 +153,9 @@
 
 <section class="tech-section">
   <div class="wrap">
-    <h2 class="tech-title"><span class="tech-num">6</span>운영 중 발견한 보안 이슈 대응</h2>
-    <p>레포를 정리하던 중, JWT 서명 키·DB 비밀번호·카카오 OAuth client secret이 설정 파일에 평문으로 커밋돼 있던 걸 발견했어요. 전부 환경변수로 분리하고, 블루그린 배포를 활용해 서비스 중단 없이 값을 교체했어요. 값마다 영향 범위(세션 유지 여부 등)가 달라서, 영향이 큰 순서를 먼저 판단한 뒤 순서대로 안전하게 적용했어요.</p>
+    <h2 class="tech-title"><span class="tech-num">6</span>보안 설계 — 환경변수 기반 시크릿 관리</h2>
+    <p>JWT 서명 키, DB 비밀번호, 카카오 OAuth client secret 같은 민감 정보는 처음부터 소스 코드에 포함하지 않고 <strong>환경변수로 분리</strong>해서 관리했어요. 로컬 개발 환경은 git에 포함되지 않는 별도 설정 파일로, 운영 서버는 EC2에 직접 둔 secrets 파일로 값을 주입하는 구조예요.</p>
+    <p>레포 자체에는 실제 시크릿 값이 전혀 포함되지 않기 때문에, 나중에 레포 일부를 공개하거나 협업자를 추가하더라도 민감 정보가 노출될 위험이 없어요.</p>
   </div>
 </section>
 
