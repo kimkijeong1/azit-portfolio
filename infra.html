@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>아지트 | 인프라 기술 상세</title>
+<style>
+  :root {
+    --accent: #ca8a04;
+    --accent-dark: #a56e03;
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #6b7280;
+    --border: #e7e4dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  .top {
+    padding: 48px 24px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #fff8e6 0%, var(--bg) 100%);
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.85rem; color: var(--muted); text-decoration: none;
+    margin-bottom: 18px;
+  }
+  .back-link:hover { color: var(--text); }
+  .top h1 { font-size: 1.9rem; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .top p.lead { color: var(--muted); margin: 0; max-width: 600px; }
+
+  section.tech-section { padding: 48px 24px; border-bottom: 1px solid var(--border); }
+  section.tech-section:last-of-type { border-bottom: none; }
+
+  .tech-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: 0.85rem; font-weight: 700;
+    margin-right: 10px; flex-shrink: 0;
+  }
+  .tech-title { display: flex; align-items: center; font-size: 1.3rem; margin: 0 0 18px; }
+  .tech-section p { color: var(--muted); margin: 0 0 12px; max-width: 680px; }
+  .tech-section p:last-child { margin-bottom: 0; }
+  .tech-section strong { color: var(--text); }
+
+  .code-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .code-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #f1efe8;
+    color: var(--text);
+  }
+
+  .timeline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+    font-size: 0.88rem;
+  }
+  .timeline .stage {
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #f1efe8;
+    color: var(--text);
+  }
+  .timeline .stage.current {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+  }
+  .timeline .arrow { color: var(--muted); }
+
+  footer { padding: 48px 24px 64px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+  footer a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 720px) {
+    .top { padding: 40px 20px 28px; }
+    .top h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="back-link" href="index.html">← 포트폴리오로 돌아가기</a>
+    <h1>인프라 기술 상세</h1>
+    <p class="lead">배포 구조를 어떻게 설계했고, 왜 중간에 구조를 바꿨는지를 정리했어요.</p>
+  </div>
+</div>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">1</span>구조 변천사</h2>
+    <p>처음엔 관리형 서비스로 빠르게 구축했다가, 운영해보면서 비용 구조를 직접 비교해보고 더 저렴한 구조로 전환했어요.</p>
+    <div class="timeline">
+      <span class="stage">ECS Fargate + RDS</span>
+      <span class="arrow">→</span>
+      <span class="stage current">EC2 Blue-Green + EC2 MySQL</span>
+    </div>
+    <p>트래픽이 많지 않은 소규모 서비스 특성상, 완전관리형 컨테이너 오케스트레이션(ECS Fargate)과 관리형 DB(RDS)는 고정비가 과도했어요. EC2 한 대 위에서 직접 운영하는 구조로 바꾼 뒤 <strong>일일 비용이 약 28% 절감</strong>됐어요.</p>
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">2</span>ECS Fargate + RDS (초기 구축 경험)</h2>
+    <p>처음에는 AWS ECS Fargate로 컨테이너를 서버리스로 운영하고, 데이터베이스는 Amazon RDS for MySQL을 사용했어요. 서버 패치나 스케일링을 신경 쓸 필요가 없어서 초기 구축 속도는 빨랐지만, 이 구조 자체가 가진 고정비(Fargate 컴퓨팅 비용 + RDS 인스턴스 비용 + 관련 네트워크 비용)가 작은 서비스엔 부담이 된다는 걸 운영하면서 체감했어요.</p>
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">3</span>EC2 Blue-Green 배포</h2>
+    <p>지금은 EC2 인스턴스 한 대 위에서 <strong>Docker 컨테이너를 blue/green으로 번갈아 띄우는 방식</strong>으로 무중단 배포를 구현했어요.</p>
+    <p>새 버전 컨테이너를 다른 포트로 띄우고 헬스체크를 통과하면, <strong>Nginx 업스트림을 새 포트로 전환</strong>한 뒤에 기존 컨테이너를 종료해요. 헬스체크를 통과하지 못하면 새 컨테이너만 정리하고 기존 컨테이너가 그대로 서비스를 계속해서, 배포 실패가 곧바로 장애로 이어지지 않도록 했어요.</p>
+    <div class="code-tags">
+      <span class="code-tag">Docker</span>
+      <span class="code-tag">Nginx upstream 전환</span>
+      <span class="code-tag">Health check</span>
+    </div>
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">4</span>CI/CD — GitHub Actions</h2>
+    <p>main 브랜치에 push하면 GitHub Actions가 자동으로 Docker 이미지를 빌드해서 ECR에 올리고, SSH로 EC2에 접속해 블루그린 배포 스크립트를 실행해요. AWS 자격증명과 배포 서버 접속 정보는 전부 GitHub Actions Secrets로 관리해요.</p>
+    <p>ECR에는 배포할 때마다 이미지가 쌓이는데, <strong>lifecycle policy</strong>를 걸어서 최근 이미지 10개만 남기고 자동으로 정리되도록 해서 저장 비용이 무한정 늘어나지 않게 했어요.</p>
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">5</span>프론트엔드 호스팅 &amp; 도메인</h2>
+    <p>프론트엔드는 <strong>AWS Amplify Hosting</strong>으로 배포해서, 프론트 레포에 push하면 자동으로 빌드·배포돼요. 도메인은 <strong>Route53</strong>으로 관리하고, Amplify의 커스텀 도메인 연결 기능으로 SSL 인증서 발급부터 DNS 레코드 생성까지 자동화했어요.</p>
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">6</span>운영 중 발견한 보안 이슈 대응</h2>
+    <p>레포를 정리하던 중, JWT 서명 키·DB 비밀번호·카카오 OAuth client secret이 설정 파일에 평문으로 커밋돼 있던 걸 발견했어요. 전부 환경변수로 분리하고, 블루그린 배포를 활용해 서비스 중단 없이 값을 교체했어요. 값마다 영향 범위(세션 유지 여부 등)가 달라서, 영향이 큰 순서를 먼저 판단한 뒤 순서대로 안전하게 적용했어요.</p>
+  </div>
+</section>
+
+<footer>
+  <p><a href="index.html">← 포트폴리오로 돌아가기</a> · 아지트 — <a href="https://www.myazit.com" target="_blank" rel="noopener">myazit.com</a></p>
+</footer>
+
+</body>
+</html>
