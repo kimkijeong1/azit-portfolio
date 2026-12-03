@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>아지트 | AI 활용 방식</title>
+<style>
+  :root {
+    --accent: #ca8a04;
+    --accent-dark: #a56e03;
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #6b7280;
+    --border: #e7e4dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  .top {
+    padding: 48px 24px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #fff8e6 0%, var(--bg) 100%);
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.85rem; color: var(--muted); text-decoration: none;
+    margin-bottom: 18px;
+  }
+  .back-link:hover { color: var(--text); }
+  .top h1 { font-size: 1.9rem; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .top p.lead { color: var(--muted); margin: 0; max-width: 600px; }
+
+  section.tech-section { padding: 48px 24px; border-bottom: 1px solid var(--border); }
+  section.tech-section:last-of-type { border-bottom: none; }
+
+  .tech-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: 0.85rem; font-weight: 700;
+    margin-right: 10px; flex-shrink: 0;
+  }
+  .tech-title { display: flex; align-items: center; font-size: 1.3rem; margin: 0 0 18px; }
+  .tech-section p { color: var(--muted); margin: 0 0 12px; max-width: 680px; }
+  .tech-section p:last-child { margin-bottom: 0; }
+  .tech-section strong { color: var(--text); }
+
+  .code-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .code-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #f1efe8;
+    color: var(--text);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 16px;
+  }
+  .split-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .split-card h3 {
+    font-size: 0.9rem;
+    margin: 0 0 10px;
+    color: var(--accent-dark);
+  }
+  .split-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
+  .split-card li { margin-bottom: 6px; }
+  .split-card li:last-child { margin-bottom: 0; }
+
+  .case-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .case-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .case-item .case-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin-right: 6px;
+  }
+
+  footer { padding: 48px 24px 64px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+  footer a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 720px) {
+    .top { padding: 40px 20px 28px; }
+    .top h1 { font-size: 1.5rem; }
+    .split { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="back-link" href="index.html">← 포트폴리오로 돌아가기</a>
+    <h1>AI 활용 방식</h1>
+    <p class="lead">개발 과정에서 AI를 어떻게, 어디까지 활용했는지를 정리했습니다.</p>
+  </div>
+</div>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">1</span>왜 AI를 적극 활용했는가</h2>
+    <p>혼자서 기획, 백엔드, 프론트엔드, 인프라까지 전 영역을 담당하다 보니, 반복적인 구현이나 보일러플레이트 코드 작성에 들어가는 시간을 줄이는 것이 중요했습니다. <strong>Claude와 Claude Code</strong>를 개발 과정 전반에서 페어 프로그래밍 도구로 활용해 개발 속도와 생산성을 높였습니다.</p>
+    <div class="code-tags">
+      <span class="code-tag">Claude</span>
+      <span class="code-tag">Claude Code</span>
+    </div>
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">2</span>어디까지 맡기고, 무엇을 직접 판단했는가</h2>
+    <p>AI는 구현 속도를 높이는 도구로 활용하되, 방향을 정하고 결과를 검증하는 것은 직접 담당했습니다.</p>
+    <div class="split">
+      <div class="split-card">
+        <h3>AI에게 맡긴 부분</h3>
+        <ul>
+          <li>기능 구현 코드 작성 및 반복 작업</li>
+          <li>버그 원인 추적과 디버깅 보조</li>
+          <li>배포/인프라 명령어 실행 보조</li>
+          <li>문서·화면 설명 글 초안 작성</li>
+        </ul>
+      </div>
+      <div class="split-card">
+        <h3>직접 판단하고 결정한 부분</h3>
+        <ul>
+          <li>프로젝트 방향과 기능 우선순위</li>
+          <li>아키텍처 및 기술 스택 선택</li>
+          <li>인프라 구조 전환, 비용 최적화 의사결정</li>
+          <li>보안 취약점 점검 및 대응 판단</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">3</span>실제 적용 사례</h2>
+    <p>AI와 함께 작업하면서도, 중요한 판단은 직접 내린 사례들입니다.</p>
+    <div class="case-list">
+      <div class="case-item"><span class="case-label">아키텍처</span>Redis 기반 Refresh Token Rotation 구조는 직접 설계하고, 구현 속도는 Claude Code로 높였습니다.</div>
+      <div class="case-item"><span class="case-label">인프라</span>ECS Fargate + RDS와 EC2 블루그린 구조의 비용을 직접 비교해, 서비스 규모에 맞는 구조로 전환하기로 결정했습니다.</div>
+      <div class="case-item"><span class="case-label">보안</span>소스 코드에 시크릿이 평문으로 들어가지 않도록 하는 설계 기준을 직접 세우고, 환경변수 분리 방식을 적용했습니다.</div>
+      <div class="case-item"><span class="case-label">UX</span>약속 장소 지도 UX(현재 위치 기반 검색, 지도 클릭 선택 등)의 개선 방향은 실제 사용 경험을 바탕으로 직접 기획했습니다.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><a href="index.html">← 포트폴리오로 돌아가기</a> · 아지트 — <a href="https://www.myazit.com" target="_blank" rel="noopener">myazit.com</a></p>
+</footer>
+
+</body>
+</html>
