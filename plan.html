@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>아지트 | 기획서</title>
+<style>
+  :root {
+    --accent: #ca8a04;
+    --accent-dark: #a56e03;
+    --blue: #2f6fed;
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #6b7280;
+    --border: #e7e4dc;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  .top {
+    padding: 48px 24px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #fff8e6 0%, var(--bg) 100%);
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 18px;
+  }
+  .back-link:hover { color: var(--text); }
+  .top h1 { font-size: 2rem; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .top p.lead { color: var(--muted); margin: 0; max-width: 620px; }
+
+  section.plan-section {
+    padding: 56px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  section.plan-section:last-of-type { border-bottom: none; }
+
+  .plan-num {
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .plan-title {
+    display: flex; align-items: center;
+    font-size: 1.4rem;
+    margin: 0 0 24px;
+  }
+
+  .plan-body {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .plan-body.reverse { grid-template-columns: 1fr 240px; }
+  .plan-body.reverse .plan-images { order: 2; }
+  .plan-body.reverse .plan-text { order: 1; }
+
+  .plan-images { display: flex; flex-direction: column; gap: 16px; }
+  .plan-images img {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    display: block;
+  }
+  .plan-images.two-up { flex-direction: row; }
+  .plan-images.two-up img { width: 50%; }
+
+  .plan-text p { color: var(--muted); margin: 0 0 14px; }
+  .plan-text p:last-child { margin-bottom: 0; }
+  .plan-text strong { color: var(--text); }
+
+  .why-box {
+    margin-top: 16px;
+    background: #fff8e6;
+    border: 1px solid #f0dca6;
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .why-box .why-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .why-box p { color: var(--text); margin: 0; font-size: 0.93rem; }
+
+  footer {
+    padding: 48px 24px 64px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  footer a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 720px) {
+    .top { padding: 40px 20px 28px; }
+    .top h1 { font-size: 1.6rem; }
+    .plan-body, .plan-body.reverse {
+      grid-template-columns: 1fr;
+    }
+    .plan-body.reverse .plan-images { order: 1; }
+    .plan-body.reverse .plan-text { order: 2; }
+    .plan-images { flex-direction: row; }
+    .plan-images img { width: 50%; }
+    .plan-images.two-up img { width: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="back-link" href="index.html">← 포트폴리오로 돌아가기</a>
+    <h1>아지트 기획서</h1>
+    <p class="lead">화면별 기획 의도와 기능을 정리했어요. 왜 이렇게 설계했는지, 각 기능이 어떤 문제를 해결하는지를 중심으로 적었어요.</p>
+  </div>
+</div>
+
+<section class="plan-section">
+  <div class="wrap">
+    <h2 class="plan-title"><span class="plan-num">1</span>카카오 로그인</h2>
+    <div class="plan-body">
+      <div class="plan-images">
+        <img src="images/login.png" alt="카카오 로그인 화면" />
+      </div>
+      <div class="plan-text">
+        <p>아지트는 <strong>카카오 인증 방식만</strong> 로그인 수단으로 도입했어요. 별도의 회원가입 폼이나 이메일·비밀번호 로그인은 아예 만들지 않았어요.</p>
+        <div class="why-box">
+          <div class="why-label">기획 의도</div>
+          <p>우리나라 스마트폰 사용자 대부분은 카카오톡을 쓰고 있어요. 그런데 사이트마다 따로 아이디와 비밀번호를 만들고 기억해야 하면 번거롭고, 시간이 지나면 잊어버리기 마련이에요. 로그인을 카카오 인증 하나로 통일하면 <strong>사용자는 아이디·비밀번호를 따로 기억할 필요도, 잃어버릴 일도 없어요.</strong> 가입 장벽을 최대한 낮춰서, 초대받은 사람이 "귀찮아서 안 들어간다"는 일이 없도록 하는 게 목표였어요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plan-section">
+  <div class="wrap">
+    <h2 class="plan-title"><span class="plan-num">2</span>그룹(아지트) 개념 &amp; 초대</h2>
+    <div class="plan-body reverse">
+      <div class="plan-images">
+        <img src="images/groups.png" alt="내 아지트 목록 화면" />
+        <img src="images/invite-manage.png" alt="아지트 관리 및 초대 링크 화면" />
+      </div>
+      <div class="plan-text">
+        <p>아지트는 <strong>"초대받은 사람만 들어올 수 있는 공간"</strong>이에요. 누구나 가입할 수 있는 공개 SNS와 반대되는 개념으로 설계했어요.</p>
+        <div class="why-box">
+          <div class="why-label">기획 의도</div>
+          <p>아지트장이 초대 링크를 만들어서 공유하고, 그 링크를 받은 사람만 가입을 "신청"할 수 있어요. 신청이 들어오면 아지트장이 직접 승인해야 비로소 멤버가 돼요. 이렇게 두 단계(초대 링크 + 승인)를 거치게 해서, <strong>모르는 사람이 섞여 들어올 걱정 없이</strong> 진짜 친한 사람들끼리만 모일 수 있도록 했어요. 아지트마다 이름과 썸네일을 따로 설정할 수 있어서, 여러 모임(가족, 친구, 동호회 등)을 구분해서 운영할 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plan-section">
+  <div class="wrap">
+    <h2 class="plan-title"><span class="plan-num">3</span>글쓰기</h2>
+    <div class="plan-body">
+      <div class="plan-images">
+        <img src="images/write.png" alt="글쓰기 화면" />
+      </div>
+      <div class="plan-text">
+        <p>아지트 안에서 사진과 글을 올려 일상을 공유하는 가장 기본적인 기능이에요.</p>
+        <div class="why-box">
+          <div class="why-label">기획 의도</div>
+          <p>인스타그램 피드처럼 사진 한 장 + 짧은 글로 가볍게 올릴 수 있게 했어요. 아지트는 "불특정 다수에게 보여주는 콘텐츠"가 아니라 "가까운 사람들끼리 주고받는 소식"이기 때문에, 꾸미는 데 시간이 걸리지 않도록 작성 과정을 최대한 단순하게 만들었어요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plan-section">
+  <div class="wrap">
+    <h2 class="plan-title"><span class="plan-num">4</span>투표</h2>
+    <div class="plan-body reverse">
+      <div class="plan-images">
+        <img src="images/poll.png" alt="투표 만들기 화면" />
+      </div>
+      <div class="plan-text">
+        <p>그룹 안에서 여러 사람의 의견을 모아야 할 때 쓰는 기능이에요.</p>
+        <div class="why-box">
+          <div class="why-label">기획 의도</div>
+          <p>"이번 주말에 뭐 먹을까", "어디로 놀러 갈까" 같은 질문은 채팅방에서 의견이 흩어지기 쉬워요. 항목을 자유롭게 추가하고 하나만 고를지 여러 개 고를지 선택할 수 있는 투표 기능을 만들어서, <strong>의견을 한곳에 모아 바로 결과를 확인</strong>할 수 있도록 했어요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plan-section">
+  <div class="wrap">
+    <h2 class="plan-title"><span class="plan-num">5</span>약속 장소 (카카오맵 연동)</h2>
+    <div class="plan-body">
+      <div class="plan-images two-up">
+        <img src="images/location-picker.png" alt="약속 장소 지도에서 고르는 화면" />
+        <img src="images/post-location.png" alt="등록된 약속 장소 게시글 화면" />
+      </div>
+      <div class="plan-text">
+        <p>친구들과 만날 장소와 시간을 정하고 공유하는 기능이에요. 카카오맵 SDK를 연동해서 만들었어요.</p>
+        <div class="why-box">
+          <div class="why-label">기획 의도</div>
+          <p>약속 장소는 미리 정해둔 곳이 있는 경우도 있지만, 지도를 보면서 "어디가 좋을지" 고민하는 경우도 많다고 생각했어요. 그래서 상호명으로 검색하는 방법 외에, <strong>지도를 직접 움직이다가 원하는 지점을 클릭</strong>해서 바로 장소로 선택하는 방식도 같이 만들었어요. 내 현재 위치를 기준으로 가까운 곳부터 보여주고, 날짜·시간까지 함께 등록할 수 있어서 "언제·어디서 보자"를 게시물 하나로 정리할 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><a href="index.html">← 포트폴리오로 돌아가기</a> · 아지트 — <a href="https://www.myazit.com" target="_blank" rel="noopener">myazit.com</a></p>
+</footer>
+
+</body>
+</html>
