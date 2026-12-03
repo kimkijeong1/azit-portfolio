@@ -129,6 +129,17 @@
     color: var(--text);
     white-space: nowrap;
   }
+  .stack-tags-past { margin-top: 8px; }
+  .tag-past {
+    background: transparent;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+  }
+  .stack-note {
+    margin: 8px 0 0;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
 
   /* 트러블슈팅 */
   .trouble-list { display: flex; flex-direction: column; gap: 18px; }
@@ -271,6 +282,11 @@
           <span class="tag">AWS Amplify</span>
           <span class="tag">Route53</span>
         </div>
+        <div class="stack-tags stack-tags-past">
+          <span class="tag tag-past">ECS Fargate</span>
+          <span class="tag tag-past">RDS</span>
+        </div>
+        <p class="stack-note">↳ 이전 경험 — 비용 최적화로 현재 구조로 직접 전환 (트러블슈팅 4번 참고)</p>
       </div>
     </div>
   </div>
