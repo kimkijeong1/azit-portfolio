@@ -78,65 +78,65 @@
   <div class="wrap">
     <a class="back-link" href="index.html">← 포트폴리오로 돌아가기</a>
     <h1>백엔드 기술 상세</h1>
-    <p class="lead">Java/Spring Boot 기반 REST API 서버의 설계와 구현 내용을 정리했어요.</p>
+    <p class="lead">Java/Spring Boot 기반 REST API 서버의 설계와 구현 내용을 정리했습니다.</p>
   </div>
 </div>
 
 <section class="tech-section">
   <div class="wrap">
     <h2 class="tech-title"><span class="tech-num">1</span>API 설계 &amp; 문서화</h2>
-    <p>Java 21, Spring Boot 3 기반의 REST API 서버로 구성했어요. 모든 API는 Swagger(OpenAPI) 페이지를 통해 문서화해서, 요청/응답 형식과 에러 코드를 코드와 함께 바로 확인할 수 있도록 했어요.</p>
+    <p>Java 21, Spring Boot 3 기반의 REST API 서버로 구성했습니다. 모든 API는 Swagger(OpenAPI) 페이지를 통해 문서화해서, 요청/응답 형식과 에러 코드를 코드와 함께 바로 확인할 수 있도록 했습니다.</p>
     <div class="code-tags">
       <span class="code-tag">Java 21</span>
       <span class="code-tag">Spring Boot 3.4</span>
       <span class="code-tag">springdoc-openapi</span>
     </div>
-    <p>공통 응답 포맷(ApiResponse)과 에러 코드 체계를 정의해서, 프론트엔드에서 성공/실패 여부와 에러 원인을 일관된 방식으로 처리할 수 있게 했어요.</p>
+    <p>공통 응답 포맷(ApiResponse)과 에러 코드 체계를 정의해서, 프론트엔드에서 성공/실패 여부와 에러 원인을 일관된 방식으로 처리할 수 있게 했습니다.</p>
   </div>
 </section>
 
 <section class="tech-section">
   <div class="wrap">
     <h2 class="tech-title"><span class="tech-num">2</span>인증 / 인가 — Spring Security + JWT</h2>
-    <p>로그인은 카카오 OAuth 연동 + Spring Security 기반으로 구현했어요. 인증에 성공하면 <strong>Access Token(1시간)</strong>과 <strong>Refresh Token(14일)</strong>을 함께 발급하는 구조예요.</p>
-    <p>Access Token은 상태를 들고 있지 않은 순수 JWT라 매 요청마다 빠르게 검증할 수 있고, Refresh Token은 만료된 Access Token을 재발급받을 때만 사용돼요.</p>
+    <p>로그인은 카카오 OAuth 연동 + Spring Security 기반으로 구현했습니다. 인증에 성공하면 <strong>Access Token(1시간)</strong>과 <strong>Refresh Token(14일)</strong>을 함께 발급하는 구조입니다.</p>
+    <p>Access Token은 상태를 들고 있지 않은 순수 JWT라 매 요청마다 빠르게 검증할 수 있고, Refresh Token은 만료된 Access Token을 재발급받을 때만 사용됩니다.</p>
   </div>
 </section>
 
 <section class="tech-section">
   <div class="wrap">
     <h2 class="tech-title"><span class="tech-num">3</span>Redis 기반 Refresh Token Rotation</h2>
-    <p>JWT는 발급 후 서버가 상태를 들고 있지 않다 보니, 토큰이 탈취되거나 다른 기기에서 로그인해도 기존 토큰을 즉시 무효화할 방법이 없다는 한계가 있었어요.</p>
-    <p>이를 해결하기 위해 <strong>Refresh Token을 Redis에 저장</strong>하고, 토큰을 갱신할 때마다 새 토큰을 발급하면서 이전 값을 즉시 폐기하는 <strong>rotation</strong> 방식을 도입했어요. Redis 키의 TTL을 JWT 만료시간과 맞춰둬서, 별도의 정리 배치 없이도 자동으로 소멸되도록 설계했어요.</p>
+    <p>JWT는 발급 후 서버가 상태를 들고 있지 않다 보니, 토큰이 탈취되거나 다른 기기에서 로그인해도 기존 토큰을 즉시 무효화할 방법이 없다는 한계가 있었습니다.</p>
+    <p>이를 해결하기 위해 <strong>Refresh Token을 Redis에 저장</strong>하고, 토큰을 갱신할 때마다 새 토큰을 발급하면서 이전 값을 즉시 폐기하는 <strong>rotation</strong> 방식을 도입했습니다. Redis 키의 TTL을 JWT 만료시간과 맞춰둬서, 별도의 정리 배치 없이도 자동으로 소멸되도록 설계했습니다.</p>
     <div class="code-tags">
       <span class="code-tag">Redis</span>
       <span class="code-tag">refresh:{userSeq}</span>
       <span class="code-tag">TTL 자동 만료</span>
     </div>
-    <p>이 구조 덕분에 탈취된 토큰의 재사용을 탐지할 수 있게 됐고, 서버 측에서 특정 유저를 강제 로그아웃시키는 기능도 함께 구현할 수 있었어요.</p>
+    <p>이 구조 덕분에 탈취된 토큰의 재사용을 탐지할 수 있게 됐고, 서버 측에서 특정 유저를 강제 로그아웃시키는 기능도 함께 구현할 수 있었습니다.</p>
   </div>
 </section>
 
 <section class="tech-section">
   <div class="wrap">
     <h2 class="tech-title"><span class="tech-num">4</span>데이터 계층 — MySQL + QueryDSL</h2>
-    <p>데이터베이스는 MySQL을 사용했고, 복잡한 조건의 동적 쿼리(피드 조회, 그룹별 게시글 필터링 등)는 <strong>QueryDSL</strong>로 작성해서 타입 안정성을 확보했어요.</p>
-    <p>N+1 문제가 발생할 수 있는 연관관계 조회는 fetch join과 batch size 설정(default_batch_fetch_size)으로 쿼리 수를 줄이는 방향으로 튜닝했어요.</p>
+    <p>데이터베이스는 MySQL을 사용했고, 복잡한 조건의 동적 쿼리(피드 조회, 그룹별 게시글 필터링 등)는 <strong>QueryDSL</strong>로 작성해서 타입 안정성을 확보했습니다.</p>
+    <p>N+1 문제가 발생할 수 있는 연관관계 조회는 fetch join과 batch size 설정(default_batch_fetch_size)으로 쿼리 수를 줄이는 방향으로 튜닝했습니다.</p>
   </div>
 </section>
 
 <section class="tech-section">
   <div class="wrap">
     <h2 class="tech-title"><span class="tech-num">5</span>파일 업로드 — AWS S3 Presigned URL</h2>
-    <p>게시글 썸네일, 에디터 이미지, 프로필 사진, 그룹 썸네일 등 모든 이미지 업로드는 <strong>S3 Presigned URL</strong> 방식으로 처리했어요. 클라이언트가 서버를 거치지 않고 S3에 직접 업로드해서, 서버 리소스 부담 없이 빠르게 업로드가 끝나요.</p>
-    <p>서버에서는 Presigned URL을 발급하기 전에 <strong>Content-Type과 파일 크기를 검증</strong>해서, 이미지가 아닌 파일이나 과도하게 큰 파일이 업로드되는 걸 막았어요.</p>
+    <p>게시글 썸네일, 에디터 이미지, 프로필 사진, 그룹 썸네일 등 모든 이미지 업로드는 <strong>S3 Presigned URL</strong> 방식으로 처리했습니다. 클라이언트가 서버를 거치지 않고 S3에 직접 업로드해서, 서버 리소스 부담 없이 빠르게 업로드가 끝납니다.</p>
+    <p>서버에서는 Presigned URL을 발급하기 전에 <strong>Content-Type과 파일 크기를 검증</strong>해서, 이미지가 아닌 파일이나 과도하게 큰 파일이 업로드되는 걸 막았습니다.</p>
   </div>
 </section>
 
 <section class="tech-section">
   <div class="wrap">
     <h2 class="tech-title"><span class="tech-num">6</span>외부 연동 — 카카오 OAuth</h2>
-    <p>로그인은 카카오 인증 방식만 지원해요. 프론트에서 받은 인가 코드를 백엔드가 카카오 서버와 교환해 사용자 정보를 받아오고, 최초 로그인 시에는 추가 정보를 입력받아 회원가입으로 이어지도록 구현했어요.</p>
+    <p>로그인은 카카오 인증 방식만 지원합니다. 프론트에서 받은 인가 코드를 백엔드가 카카오 서버와 교환해 사용자 정보를 받아오고, 최초 로그인 시에는 추가 정보를 입력받아 회원가입으로 이어지도록 구현했습니다.</p>
   </div>
 </section>
 

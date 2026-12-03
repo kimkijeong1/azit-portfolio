@@ -78,22 +78,22 @@
   <div class="wrap">
     <a class="back-link" href="index.html">← 포트폴리오로 돌아가기</a>
     <h1>프론트엔드 기술 상세</h1>
-    <p class="lead">React 기반 SPA를 만들면서 실제로 고민하고 구현한 내용들을 정리했어요.</p>
+    <p class="lead">React 기반 SPA를 만들면서 실제로 고민하고 구현한 내용들을 정리했습니다.</p>
   </div>
 </div>
 
 <section class="tech-section">
   <div class="wrap">
     <h2 class="tech-title"><span class="tech-num">1</span>React 19 + Vite 기반 SPA</h2>
-    <p>React 19, Vite, React Router로 구성된 싱글 페이지 애플리케이션이에요. 빠른 개발 서버 구동과 빌드 속도를 위해 Vite를 선택했고, 라우팅은 React Router로 그룹/게시글/프로필 등 화면을 구성했어요.</p>
+    <p>React 19, Vite, React Router로 구성된 싱글 페이지 애플리케이션입니다. 빠른 개발 서버 구동과 빌드 속도를 위해 Vite를 선택했고, 라우팅은 React Router로 그룹/게시글/프로필 등 화면을 구성했습니다.</p>
   </div>
 </section>
 
 <section class="tech-section">
   <div class="wrap">
     <h2 class="tech-title"><span class="tech-num">2</span>중앙화된 API 요청 &amp; 인증 흐름</h2>
-    <p>모든 API 호출을 하나의 <strong>공통 request 함수</strong>로 통일했어요. 이 함수가 Access Token을 헤더에 실어 보내고, 401 응답이 오면 Refresh Token으로 자동 재시도하고, 그마저 실패하면 세션을 지우고 로그인 페이지로 리다이렉트하는 흐름까지 전부 처리해요.</p>
-    <p>덕분에 개별 화면마다 "로그인 풀렸을 때 어떻게 처리할지"를 따로 신경 쓸 필요 없이, 사이트 전체에서 동일하게 동작하도록 만들었어요.</p>
+    <p>모든 API 호출을 하나의 <strong>공통 request 함수</strong>로 통일했습니다. 이 함수가 Access Token을 헤더에 실어 보내고, 401 응답이 오면 Refresh Token으로 자동 재시도하고, 그마저 실패하면 세션을 지우고 로그인 페이지로 리다이렉트하는 흐름까지 전부 처리합니다.</p>
+    <p>덕분에 개별 화면마다 "로그인 풀렸을 때 어떻게 처리할지"를 따로 신경 쓸 필요 없이, 사이트 전체에서 동일하게 동작하도록 만들었습니다.</p>
     <div class="code-tags">
       <span class="code-tag">api.js</span>
       <span class="code-tag">401 → 토큰 갱신 → 재시도</span>
@@ -105,11 +105,11 @@
 <section class="tech-section">
   <div class="wrap">
     <h2 class="tech-title"><span class="tech-num">3</span>카카오맵 연동 — 약속 장소 선택 UX</h2>
-    <p>단순히 지도를 보여주는 걸 넘어서, 실제로 써보면서 나온 불편함을 계속 개선했어요.</p>
+    <p>단순히 지도를 보여주는 걸 넘어서, 실제로 써보면서 나온 불편함을 계속 개선했습니다.</p>
     <p>• 글쓰기에서 약속 장소 탭을 열면 <strong>내 현재 위치(Geolocation)</strong>를 중심으로 지도가 바로 뜨고<br>
     • 상호명 검색 시 <strong>현재 위치 기준 거리순</strong>으로 정렬해서 보여주고(거리도 함께 표시)<br>
     • 검색 없이도 <strong>지도를 클릭</strong>해서 그 자리를 바로 약속 장소로 선택할 수 있고<br>
-    • 클릭한 지점은 역지오코딩 + 반경 내 음식점/카페 검색을 조합해서, 건물명이 있으면 건물명을, 없으면 가까운 상호명을 자동으로 채워줘요.</p>
+    • 클릭한 지점은 역지오코딩 + 반경 내 음식점/카페 검색을 조합해서, 건물명이 있으면 건물명을, 없으면 가까운 상호명을 자동으로 채워줍니다.</p>
     <div class="code-tags">
       <span class="code-tag">Kakao Maps SDK</span>
       <span class="code-tag">Geolocation API</span>
@@ -122,15 +122,15 @@
 <section class="tech-section">
   <div class="wrap">
     <h2 class="tech-title"><span class="tech-num">4</span>이미지 업로드 &amp; 크롭</h2>
-    <p>이미지는 S3 Presigned URL을 발급받아 브라우저에서 S3로 직접 업로드해요. 서버를 거치지 않아서 업로드 속도가 빠르고 서버 트래픽 부담도 없어요.</p>
-    <p>그룹 썸네일처럼 정사각형으로 고정되는 이미지는 비율이 안 맞는 사진을 올리면 자동으로 잘리는 문제가 있었는데, <strong>react-easy-crop</strong> 기반 크롭 모달을 만들어서 사용자가 직접 원하는 영역을 선택해 업로드할 수 있게 했어요.</p>
+    <p>이미지는 S3 Presigned URL을 발급받아 브라우저에서 S3로 직접 업로드합니다. 서버를 거치지 않아서 업로드 속도가 빠르고 서버 트래픽 부담도 없습니다.</p>
+    <p>그룹 썸네일처럼 정사각형으로 고정되는 이미지는 비율이 안 맞는 사진을 올리면 자동으로 잘리는 문제가 있었는데, <strong>react-easy-crop</strong> 기반 크롭 모달을 만들어서 사용자가 직접 원하는 영역을 선택해 업로드할 수 있게 했습니다.</p>
   </div>
 </section>
 
 <section class="tech-section">
   <div class="wrap">
     <h2 class="tech-title"><span class="tech-num">5</span>모바일 UX 디테일</h2>
-    <p>실제 휴대폰으로 써보면서 발견한 문제들을 하나씩 고쳤어요.</p>
+    <p>실제 휴대폰으로 써보면서 발견한 문제들을 하나씩 고쳤습니다.</p>
     <p>• iOS Safari에서 입력창 포커스 시 자동 확대되는 문제 → 모든 입력 요소 폰트 크기를 16px 이상으로 통일해서 해결<br>
     • 날짜 입력을 키보드 타이핑 없이 캘린더로만 고르게 하고 싶었는데, <code>readOnly</code> 속성을 쓰면 네이티브 달력 자체가 안 뜨는 걸 확인하고 <code>onClick={showPicker}</code> 방식으로 대체<br>
     • 사진이 위아래로 잘려 보이던 문제를 <code>object-fit</code> 속성 조정으로 해결</p>
@@ -140,7 +140,7 @@
 <section class="tech-section">
   <div class="wrap">
     <h2 class="tech-title"><span class="tech-num">6</span>마크다운 에디터</h2>
-    <p>글 작성은 마크다운 기반 에디터로 구현해서, 굵게/기울임/구분선 같은 서식을 간단한 툴바로 적용할 수 있게 했어요. 작성된 내용은 게시글 상세/피드에서 마크다운 뷰어로 렌더링돼요.</p>
+    <p>글 작성은 마크다운 기반 에디터로 구현해서, 굵게/기울임/구분선 같은 서식을 간단한 툴바로 적용할 수 있게 했습니다. 작성된 내용은 게시글 상세/피드에서 마크다운 뷰어로 렌더링됩니다.</p>
   </div>
 </section>
 
