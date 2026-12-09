@@ -79,6 +79,17 @@
   }
   .mistake .label { font-weight: 700; color: #b23b3b; margin-bottom: 4px; }
 
+  .point {
+    background: #fffbea;
+    border: 1px solid #e9dca3;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .point .label { font-weight: 700; color: var(--accent-dark); margin-bottom: 4px; }
+
+  a { color: var(--accent-dark); }
+
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.85em;
@@ -111,6 +122,43 @@
     <span class="private-badge">🔒 비공개 — 강의 준비용 메모</span>
   </div>
 </div>
+
+<section class="day-section">
+  <div class="wrap">
+    <h2 class="day-title">사전 준비 <span class="date">수업 시작 전 환경 설정 (macOS)</span></h2>
+    <p class="muted">수업 당일 환경 문제로 시간 뺏기지 않도록, 미리 공지하거나 수업 맨 처음에 다 같이 확인시킬 항목.</p>
+
+    <h3 class="topic">1. Java(JDK) 설치 확인</h3>
+    <p>터미널(Spotlight에서 "터미널" 검색)을 열고 아래 명령어 입력:</p>
+    <pre><code>java -version</code></pre>
+    <p><code>openjdk version "21..."</code> 같은 버전 정보가 뜨면 설치되어 있는 것. <strong>"command not found"</strong>가 뜨면 미설치.</p>
+
+    <h3 class="topic">2. Java 설치 방법 (Homebrew 사용 — 권장)</h3>
+    <p>macOS용 패키지 관리자인 <strong>Homebrew</strong>가 먼저 필요하다. 아래로 설치 여부 확인:</p>
+    <pre><code>brew --version</code></pre>
+    <p>없다면 <a href="https://brew.sh" target="_blank" rel="noopener">brew.sh</a> 접속 → 사이트에 나온 설치 명령어(터미널에 붙여넣는 한 줄짜리 스크립트)를 복사해서 실행.</p>
+    <p>Homebrew가 준비됐으면 Java 설치:</p>
+    <pre><code>brew install openjdk@21</code></pre>
+    <p class="muted">버전은 수업 커리큘럼에 맞춰 21로 통일(최신 LTS). 설치 후 다시 <code>java -version</code>으로 확인.</p>
+    <p class="muted">Homebrew 없이 바로 설치하고 싶다면 <a href="https://adoptium.net" target="_blank" rel="noopener">Eclipse Temurin(adoptium.net)</a>에서 macOS용 .pkg 설치 파일을 받아 더블클릭 설치도 가능.</p>
+
+    <h3 class="topic">3. IntelliJ IDEA 설치 확인</h3>
+    <p>Spotlight(⌘+Space)에서 "IntelliJ" 검색해서 나오면 설치되어 있는 것. 또는 Finder → Applications 폴더에서 직접 확인.</p>
+
+    <h3 class="topic">4. IntelliJ 설치 방법</h3>
+    <p><a href="https://www.jetbrains.com/idea/download" target="_blank" rel="noopener">jetbrains.com/idea/download</a> 접속 → macOS 선택 → 아래 두 버전 중 선택:</p>
+    <ul class="checklist">
+      <li><strong>Community</strong> — 무료, 스프링/자바 기본 학습엔 충분함. 수강생 대부분에게 권장.</li>
+      <li><strong>Ultimate</strong> — 유료(30일 평가판 있음), Spring 전용 기능이 더 있지만 필수는 아님.</li>
+    </ul>
+    <p>다운로드한 .dmg 파일 실행 → Applications 폴더로 드래그하면 설치 끝.</p>
+
+    <div class="point">
+      <div class="label">강의 팁</div>
+      <p>Ultimate 평가판으로 시작한 수강생은 나중에 "결제하라"는 팝업에 당황할 수 있다 — 평가판이며 무료 Community로 전환 가능하다는 걸 미리 안내해둘 것.</p>
+    </div>
+  </div>
+</section>
 
 <section class="day-section">
   <div class="wrap">
