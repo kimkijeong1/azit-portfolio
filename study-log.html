@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<title>스프링 학습 기록 (비공개)</title>
+<style>
+  :root {
+    --accent: #ca8a04;
+    --accent-dark: #a56e03;
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #6b7280;
+    --border: #e7e4dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+  .top {
+    padding: 40px 24px 24px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #fff8e6 0%, var(--bg) 100%);
+  }
+  .top h1 { font-size: 1.6rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .top p { color: var(--muted); margin: 0; font-size: 0.9rem; }
+  .private-badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px dashed #999;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .day-section { padding: 36px 24px; border-bottom: 1px solid var(--border); }
+  .day-title {
+    display: flex; align-items: baseline; gap: 10px;
+    font-size: 1.25rem; margin: 0 0 18px;
+  }
+  .day-title .date { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+
+  h3.topic {
+    font-size: 1rem;
+    margin: 24px 0 8px;
+    color: var(--accent-dark);
+  }
+  .day-section p { color: var(--text); margin: 0 0 10px; }
+  .day-section p.muted { color: var(--muted); font-size: 0.9rem; }
+
+  .qa {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .qa .q { font-weight: 700; margin-bottom: 4px; }
+  .qa .q::before { content: "Q. "; color: var(--accent-dark); }
+  .qa .a::before { content: "A. "; color: var(--muted); font-weight: 700; }
+
+  .mistake {
+    background: #fff5f5;
+    border: 1px solid #f3c6c6;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .mistake .label { font-weight: 700; color: #b23b3b; margin-bottom: 4px; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85em;
+    background: #f1efe8;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  pre {
+    background: #1f2328;
+    color: #e7e4dc;
+    padding: 14px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.82rem;
+  }
+  pre code { background: none; padding: 0; color: inherit; }
+
+  ul.checklist { margin: 8px 0; padding-left: 20px; color: var(--muted); }
+  ul.checklist li { margin-bottom: 4px; }
+
+  footer { padding: 32px 24px 56px; text-align: center; color: var(--muted); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <h1>스프링 학습 기록</h1>
+    <p>코딩테스트/기술면접 준비 — 하루 1~2시간, 수요일부터 일요일까지 5일 커리큘럼</p>
+    <span class="private-badge">🔒 비공개 — 혼자 보는 복습용 메모</span>
+  </div>
+</div>
+
+<section class="day-section">
+  <div class="wrap">
+    <h2 class="day-title">1일차 <span class="date">2026-12-09 (수)</span></h2>
+    <p class="muted">주제: 프로젝트 세팅 + 스프링 핵심 개념(IoC/DI)</p>
+
+    <h3 class="topic">왜 Gradle인가</h3>
+    <p>빌드 스크립트가 코드(Groovy/Kotlin)라 유연하고, 증분 빌드로 속도가 빠르고, 의존성 관리가 편해서 Maven 대신 많이 씀.</p>
+
+    <h3 class="topic">종속성(dependency)이란</h3>
+    <p>남이 미리 만들어둔 라이브러리를 내 프로젝트에 가져다 쓰는 것. "Spring Web"을 고르면 <strong>Spring MVC + 내장 톰캣 + Jackson(JSON 변환)</strong>이 한 번에 묶여서 들어오는데, 이런 묶음을 "스타터"라고 부름.</p>
+    <pre><code>implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+testRuntimeOnly 'org.junit.platform:junit-platform-launcher'</code></pre>
+    <p class="muted">앞에 붙는 키워드가 "언제/어디서 쓸지"를 구분함: <code>implementation</code>(실제 앱 코드, 빌드 결과물 포함) / <code>testImplementation</code>(테스트 코드 전용, 배포엔 안 들어감) / <code>testRuntimeOnly</code>(테스트 실행 시에만 필요).</p>
+
+    <h3 class="topic">IoC / DI</h3>
+    <p>원래는 코드가 직접 <code>new UserService()</code>처럼 객체를 만드는데, 스프링은 그 객체 생성/관리를 <strong>스프링 컨테이너</strong>가 대신 해줌. 컨테이너가 관리하는 객체를 <strong>Bean</strong>이라고 부르고, 필요한 곳에 알아서 넣어주는 걸 <strong>DI(의존성 주입)</strong>라고 함. <code>@Service</code>, <code>@Repository</code>, <code>@Component</code> 붙은 클래스가 전부 Bean이 됨.</p>
+
+    <h3 class="topic">@SpringBootApplication이 실제로 하는 일</h3>
+    <p>사실 3개 어노테이션의 합성:</p>
+    <ul class="checklist">
+      <li><code>@SpringBootConfiguration</code> — 이 클래스는 설정 클래스다</li>
+      <li><code>@EnableAutoConfiguration</code> — classpath 보고 알아서 설정(예: Spring Web 있으면 내장 톰캣 자동 설정)</li>
+      <li><code>@ComponentScan</code> — <strong>이 패키지 + 하위 패키지</strong>에서 @Service/@Controller/@Repository 찾아서 Bean으로 등록</li>
+    </ul>
+    <p><code>SpringApplication.run(...)</code>이 실행되는 순간 IoC 컨테이너 생성 → 컴포넌트 스캔 → 내장 톰캣 기동이 한 번에 일어남.</p>
+
+    <h3 class="topic">@GetMapping 기본</h3>
+    <pre><code>@RestController
+public class HelloController {
+
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello, Spring!";
+    }
+}</code></pre>
+    <p><code>@GetMapping("/hello")</code>는 "HTTP GET으로 /hello 요청이 오면 이 메서드를 실행해라"는 뜻. 클래스가 아니라 <strong>메서드</strong>에 붙이는 것. POST/PUT/DELETE는 각각 <code>@PostMapping</code>/<code>@PutMapping</code>/<code>@DeleteMapping</code>.</p>
+
+    <h3 class="topic">오늘 직접 겪은 실수</h3>
+    <div class="mistake">
+      <div class="label">실수 1 — 패키지 위치</div>
+      <p>컨트롤러를 <code>example.studyspring</code> 패키지에 만들었는데, 메인 클래스는 <code>com.example.studyspring</code>에 있었음. <code>@ComponentScan</code>은 메인 클래스 패키지의 <strong>하위 패키지만</strong> 스캔하므로, <code>example.studyspring</code>은 완전히 별개 패키지라 스프링이 영원히 못 찾음 → <code>com.</code>까지 포함해서 같은 패키지 트리 아래 둬야 함.</p>
+    </div>
+    <div class="mistake">
+      <div class="label">실수 2 — @GetMapping 위치</div>
+      <p><code>@GetMapping</code>을 클래스 선언부에 바로 붙이고 메서드가 없었음 → 매핑은 "메서드"에 붙여야 하고, 실제 처리 로직(메서드 본문)이 있어야 함.</p>
+    </div>
+    <div class="mistake">
+      <div class="label">실수 3 — 실행 버튼 혼동</div>
+      <p><code>HelloController.java</code>(main 메서드 없음)를 열어둔 채로 실행하려다 "에디터의 파일을 실행할 수 없습니다" 에러. → <code>main</code> 메서드가 있는 <code>StudySpringApplication.java</code>를 실행해야 함.</p>
+    </div>
+
+    <h3 class="topic">오늘 질문했던 것들</h3>
+    <div class="qa">
+      <div class="q">인텔리제이 vs 메모장, 기초 부족하면 메모장부터 해야 하나?</div>
+      <div class="a">아니다 — 그 조언은 프로그래밍을 아예 처음 배우는 사람용. 나는 ASP 실무 경험이 있어서 프로그래밍 기본기는 있고, 부족한 건 자바/스프링 생태계 지식이라 인텔리제이로 바로 하는 게 맞음.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Jar vs War, Properties vs Yaml?</div>
+      <div class="a">Jar(내장 톰캣, 표준) + Yaml(계층 구조, 설정 많아지면 가독성 좋음, 아지트 프로젝트도 yaml 사용) 선택.</div>
+    </div>
+
+    <h3 class="topic">실습 결과</h3>
+    <p>study-spring 프로젝트 생성 → HelloController 작성 → 실행 → <code>localhost:8080/hello</code>에서 "Hello, Spring!" 확인 완료.</p>
+  </div>
+</section>
+
+<footer>
+  <p>다음: 2일차 — 컨트롤러 심화 + Validation/예외처리 (12/10 목)</p>
+</footer>
+
+</body>
+</html>
