@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<title>스프링 학습 기록 (비공개)</title>
+<title>스프링 입문 강의 노트 (비공개)</title>
 <style>
   :root {
     --accent: #ca8a04;
@@ -106,9 +106,9 @@
 
 <div class="top">
   <div class="wrap">
-    <h1>스프링 학습 기록</h1>
-    <p>코딩테스트/기술면접 준비 — 하루 1~2시간, 수요일부터 일요일까지 5일 커리큘럼</p>
-    <span class="private-badge">🔒 비공개 — 혼자 보는 복습용 메모</span>
+    <h1>스프링 입문 강의 노트</h1>
+    <p>초급자 대상 스프링 입문 강의용 — 5일(1일차~5일차) 커리큘럼, 개념 설명 + 수강생이 자주 겪는 실수 + 자주 묻는 질문 정리</p>
+    <span class="private-badge">🔒 비공개 — 강의 준비용 메모</span>
   </div>
 </div>
 
@@ -150,32 +150,32 @@ public class HelloController {
 }</code></pre>
     <p><code>@GetMapping("/hello")</code>는 "HTTP GET으로 /hello 요청이 오면 이 메서드를 실행해라"는 뜻. 클래스가 아니라 <strong>메서드</strong>에 붙이는 것. POST/PUT/DELETE는 각각 <code>@PostMapping</code>/<code>@PutMapping</code>/<code>@DeleteMapping</code>.</p>
 
-    <h3 class="topic">오늘 직접 겪은 실수</h3>
+    <h3 class="topic">수강생들이 자주 하는 실수</h3>
     <div class="mistake">
-      <div class="label">실수 1 — 패키지 위치</div>
-      <p>컨트롤러를 <code>example.studyspring</code> 패키지에 만들었는데, 메인 클래스는 <code>com.example.studyspring</code>에 있었음. <code>@ComponentScan</code>은 메인 클래스 패키지의 <strong>하위 패키지만</strong> 스캔하므로, <code>example.studyspring</code>은 완전히 별개 패키지라 스프링이 영원히 못 찾음 → <code>com.</code>까지 포함해서 같은 패키지 트리 아래 둬야 함.</p>
+      <div class="label">실수 1 — 패키지 위치를 메인 클래스 하위가 아닌 곳에 둠</div>
+      <p>컨트롤러를 <code>example.studyspring</code> 패키지에 만들고, 메인 클래스는 <code>com.example.studyspring</code>에 둔 채 "왜 404가 뜨죠?"라고 질문하는 경우가 많다. <code>@ComponentScan</code>은 메인 클래스 패키지의 <strong>하위 패키지만</strong> 스캔하기 때문에, <code>example.studyspring</code>처럼 완전히 별개 패키지에 있으면 스프링이 영원히 못 찾는다는 걸 꼭 짚어줘야 한다 → <code>com.</code>까지 포함해서 같은 패키지 트리 아래 두게 할 것.</p>
     </div>
     <div class="mistake">
-      <div class="label">실수 2 — @GetMapping 위치</div>
-      <p><code>@GetMapping</code>을 클래스 선언부에 바로 붙이고 메서드가 없었음 → 매핑은 "메서드"에 붙여야 하고, 실제 처리 로직(메서드 본문)이 있어야 함.</p>
+      <div class="label">실수 2 — @GetMapping을 클래스에 붙임</div>
+      <p>처음 어노테이션을 배우면 "어디에 붙여야 하는지" 감이 없어서 클래스 선언부에 바로 붙이고, 정작 메서드(처리 로직)를 안 만드는 경우가 흔하다. "매핑은 메서드 단위"라는 걸 예제로 꼭 보여줘야 한다.</p>
     </div>
     <div class="mistake">
-      <div class="label">실수 3 — 실행 버튼 혼동</div>
-      <p><code>HelloController.java</code>(main 메서드 없음)를 열어둔 채로 실행하려다 "에디터의 파일을 실행할 수 없습니다" 에러. → <code>main</code> 메서드가 있는 <code>StudySpringApplication.java</code>를 실행해야 함.</p>
+      <div class="label">실수 3 — 실행 대상 파일을 헷갈림</div>
+      <p>컨트롤러 파일(main 메서드 없음)을 열어둔 채로 실행 버튼을 누르다가 "에디터의 파일을 실행할 수 없습니다" 에러를 마주치는 경우가 많다. "실행은 항상 main이 있는 애플리케이션 클래스에서"라는 걸 초반에 확실히 알려줄 것.</p>
     </div>
 
-    <h3 class="topic">오늘 질문했던 것들</h3>
+    <h3 class="topic">수강생들이 자주 묻는 질문</h3>
     <div class="qa">
-      <div class="q">인텔리제이 vs 메모장, 기초 부족하면 메모장부터 해야 하나?</div>
-      <div class="a">아니다 — 그 조언은 프로그래밍을 아예 처음 배우는 사람용. 나는 ASP 실무 경험이 있어서 프로그래밍 기본기는 있고, 부족한 건 자바/스프링 생태계 지식이라 인텔리제이로 바로 하는 게 맞음.</div>
+      <div class="q">인텔리제이 vs 메모장, 기초 부족하면 메모장부터 해야 하나요?</div>
+      <div class="a">실무 경험이 있는 전직자/비전공자는 "메모장부터" 조언이 안 맞는 경우가 많다. 그 조언은 프로그래밍 자체를 처음 배우는 사람용 — 컴파일/클래스패스 개념을 몸으로 느끼게 하려는 목적이다. 이미 다른 언어로 실무를 해봤다면 바로 IDE로 시작해도 된다고 안내.</div>
     </div>
     <div class="qa">
-      <div class="q">Jar vs War, Properties vs Yaml?</div>
-      <div class="a">Jar(내장 톰캣, 표준) + Yaml(계층 구조, 설정 많아지면 가독성 좋음, 아지트 프로젝트도 yaml 사용) 선택.</div>
+      <div class="q">Jar vs War, Properties vs Yaml은 뭘 고르나요?</div>
+      <div class="a">Jar(내장 톰캣 포함, 스프링 부트 표준) + Yaml(계층 구조라 설정 많아질수록 가독성 좋음)을 기본으로 추천. War/Properties는 레거시·특수 상황용이라는 것만 짚어주면 충분.</div>
     </div>
 
-    <h3 class="topic">실습 결과</h3>
-    <p>study-spring 프로젝트 생성 → HelloController 작성 → 실행 → <code>localhost:8080/hello</code>에서 "Hello, Spring!" 확인 완료.</p>
+    <h3 class="topic">1일차 실습 과제</h3>
+    <p>새 프로젝트 생성 → Hello용 컨트롤러 작성(위 실수 1·2 유도 지점) → 애플리케이션 클래스 실행 → <code>localhost:8080/hello</code>에서 응답 확인까지를 한 세트로 진행. 처음 겪는 실수들이라 바로 짚어주면 "왜 이렇게 구조를 잡는지"가 체감된다.</p>
   </div>
 </section>
 
