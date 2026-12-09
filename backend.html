@@ -141,6 +141,22 @@
   </div>
 </section>
 
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">7</span>Firebase 기반 푸시 알림 발송</h2>
+    <p>모바일 앱에서 댓글 알림을 받을 수 있도록 <strong>Firebase Admin SDK</strong>를 연동했습니다. 서비스 계정 키는 base64로 인코딩해 환경변수로 주입하고, 값이 없으면 발송 기능만 조용히 비활성화되도록 처리해서 로컬 개발 환경에는 영향이 없게 했습니다.</p>
+    <p>댓글이 달리면 알림을 발송하는 동시에, 알림 내역을 <strong>notifications 테이블에 저장</strong>해서 앱 안에서 알림 목록을 조회하고 읽음 처리할 수 있도록 별도 도메인으로 분리했습니다. 안읽은 알림 개수 조회 API도 함께 제공합니다.</p>
+    <div class="code-tags">
+      <span class="code-tag">Firebase Admin SDK</span>
+      <span class="code-tag">FCM</span>
+      <span class="code-tag">notifications 테이블</span>
+    </div>
+    <p>같은 기기로 여러 계정을 번갈아 로그인하는 경우도 고려했습니다. FCM 토큰은 계정이 아니라 기기(앱 설치본)에 발급되는 값이라, 로그인할 때마다 토큰을 다시 등록하면서 그 토큰이 이전에 다른 계정에 물려 있었다면 그 계정에서는 자동으로 연결을 해제하도록 구현했습니다.</p>
+    <p><strong>트러블슈팅 — 읽음 처리가 저장되지 않던 문제:</strong> 게시글 조회 API(getPost)가 읽기 전용 트랜잭션(@Transactional(readOnly = true))으로 선언되어 있었는데, 그 안에서 호출하는 "알림 읽음 처리" 로직의 변경사항이 실제로는 커밋되지 않는 문제가 있었습니다. Hibernate가 읽기 전용 트랜잭션에서는 변경 감지(dirty checking)를 건너뛰기 때문입니다. 해당 메서드를 <strong>REQUIRES_NEW 전파 속성</strong>으로 분리해서, 호출한 쪽의 트랜잭션 성격과 무관하게 항상 별도의 쓰기 트랜잭션에서 실행되도록 고쳤습니다.</p>
+    <p><strong>홈 화면 위젯을 위한 조용한 푸시:</strong> 화면에 알림을 띄우지 않고 데이터만 담아 보내는 FCM data 메시지를 별도로 구현했습니다. 사진이 포함된 글이 올라오면 그룹 멤버들에게 이미지 URL과 글 정보를 담은 조용한 푸시를 보내서, 앱을 열지 않아도 홈 화면 위젯이 즉시 최신 사진으로 바뀌도록 했습니다.</p>
+  </div>
+</section>
+
 <footer>
   <p><a href="index.html">← 포트폴리오로 돌아가기</a> · 아지트 — <a href="https://www.myazit.com" target="_blank" rel="noopener">myazit.com</a></p>
 </footer>
