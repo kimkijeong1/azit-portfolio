@@ -111,6 +111,34 @@
   ul.checklist li { margin-bottom: 4px; }
 
   footer { padding: 32px 24px 56px; text-align: center; color: var(--muted); font-size: 0.82rem; }
+
+  .curriculum-overview {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .curriculum-overview li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .curriculum-overview li.done { border-color: #c9d8c0; background: #f6faf3; }
+  .curriculum-overview .day-badge {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    min-width: 42px;
+  }
+  .curriculum-overview .day-topic { font-weight: 600; }
+  .curriculum-overview .day-desc { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 400; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -118,10 +146,53 @@
 <div class="top">
   <div class="wrap">
     <h1>스프링 입문 강의 노트</h1>
-    <p>초급자 대상 스프링 입문 강의용 — 5일(1일차~5일차) 커리큘럼, 개념 설명 + 수강생이 자주 겪는 실수 + 자주 묻는 질문 정리</p>
+    <p>Java를 한 번도 안 해본 사람이 백엔드 API 개발의 기본기를 다지는 5일 커리큘럼. 원래 Classic ASP 개발자였다가 Java 백엔드로 재취업 준비 중인 수강생 기준 — 면접·코딩테스트에서 바로 써먹을 수 있는 기초에 초점. 개념 설명 + 수강생이 자주 겪는 실수 + 자주 묻는 질문을 학습 직후 바로 정리.</p>
     <span class="private-badge">🔒 비공개 — 강의 준비용 메모</span>
   </div>
 </div>
+
+<section class="day-section">
+  <div class="wrap">
+    <h2 class="day-title">커리큘럼 개요 <span class="date">5일 완성, 이번 주 일요일까지</span></h2>
+    <ul class="curriculum-overview">
+      <li class="done">
+        <span class="day-badge">1일차</span>
+        <span>
+          <span class="day-topic">프로젝트 세팅 + 스프링 핵심 개념</span>
+          <span class="day-desc">Gradle/의존성, IoC·DI, @SpringBootApplication 구성, @GetMapping 기본 — 완료</span>
+        </span>
+      </li>
+      <li>
+        <span class="day-badge">2일차</span>
+        <span>
+          <span class="day-topic">컨트롤러 심화 + Validation/예외처리</span>
+          <span class="day-desc">@PathVariable·@RequestParam, @RequestBody+DTO, Bean Validation(@Valid), @RestControllerAdvice로 에러 응답 정리</span>
+        </span>
+      </li>
+      <li>
+        <span class="day-badge">3일차</span>
+        <span>
+          <span class="day-topic">데이터 영속성 — JPA + QueryDSL</span>
+          <span class="day-desc">@Entity·JpaRepository로 CRUD, QueryDSL로 타입-세이프한 동적 쿼리 작성</span>
+        </span>
+      </li>
+      <li>
+        <span class="day-badge">4일차</span>
+        <span>
+          <span class="day-topic">계층 구조 설계 + 트랜잭션</span>
+          <span class="day-desc">Controller-Service-Repository 분리, Entity↔DTO 변환, @Transactional</span>
+        </span>
+      </li>
+      <li>
+        <span class="day-badge">5일차</span>
+        <span>
+          <span class="day-topic">인증/인가 기초 + 통합 미니 프로젝트 + 면접 대비 정리</span>
+          <span class="day-desc">Spring Security/JWT 개념, 지금까지 배운 걸로 CRUD API 하나 끝까지 완성, 자주 나오는 면접 질문 총정리</span>
+        </span>
+      </li>
+    </ul>
+  </div>
+</section>
 
 <section class="day-section">
   <div class="wrap">
