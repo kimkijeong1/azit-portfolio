@@ -111,9 +111,11 @@
     <div class="timeline">
       <span class="stage">ECS Fargate + RDS</span>
       <span class="arrow">→</span>
-      <span class="stage current">EC2 Blue-Green + EC2 MySQL</span>
+      <span class="stage">EC2 Blue-Green + 별도 EC2 MySQL</span>
+      <span class="arrow">→</span>
+      <span class="stage current">EC2 Blue-Green + 동일 서버 컨테이너 MySQL</span>
     </div>
-    <p>트래픽이 많지 않은 소규모 서비스 특성상, 완전관리형 컨테이너 오케스트레이션(ECS Fargate)과 관리형 DB(RDS)는 고정비가 과도했습니다. EC2 한 대 위에서 직접 운영하는 구조로 바꾼 뒤 <strong>일일 비용이 약 28% 절감</strong>됐습니다.</p>
+    <p>트래픽이 많지 않은 소규모 서비스 특성상, 완전관리형 컨테이너 오케스트레이션(ECS Fargate)과 관리형 DB(RDS)는 고정비가 과도했습니다. EC2 한 대 위에서 직접 운영하는 구조로 바꾼 뒤 <strong>일일 비용이 약 28% 절감</strong>됐고, 이후 DB를 별도 EC2에서 API 서버 컨테이너로 통합해 인스턴스 1대를 추가로 줄이면서 <strong>월 비용이 약 $65 → $38 → $24대로</strong> 단계적으로 줄었습니다.</p>
   </div>
 </section>
 
@@ -157,6 +159,32 @@
     <h2 class="tech-title"><span class="tech-num">6</span>보안 설계 — 환경변수 기반 시크릿 관리</h2>
     <p>JWT 서명 키, DB 비밀번호, 카카오 OAuth client secret 같은 민감 정보는 처음부터 소스 코드에 포함하지 않고 <strong>환경변수로 분리</strong>해서 관리했습니다. 로컬 개발 환경은 git에 포함되지 않는 별도 설정 파일로, 운영 서버는 EC2에 직접 둔 secrets 파일로 값을 주입하는 구조입니다.</p>
     <p>레포 자체에는 실제 시크릿 값이 전혀 포함되지 않기 때문에, 나중에 레포 일부를 공개하거나 협업자를 추가하더라도 민감 정보가 노출될 위험이 없습니다.</p>
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="wrap">
+    <h2 class="tech-title"><span class="tech-num">7</span>DB 서버 통합 — 비용과 안정성의 트레이드오프</h2>
+    <p>개발용으로 따로 띄워둔 MySQL EC2(t3.micro)를 실제 운영 DB로도 같이 쓰고 있었는데, 결국 API 서버와 별개로 24시간 떠있는 인스턴스 1대가 그대로 고정비였습니다. API 서버(t3a.small) 안에 <strong>Docker 컨테이너로 MySQL을 올려 같은 호스트에 통합</strong>하고, 기존 MySQL 인스턴스는 완전히 종료했습니다.</p>
+
+    <p><strong>검토한 리스크</strong>: 블루-그린 배포 때는 신버전·구버전 컨테이너가 짧게 동시에 떠서 메모리 사용량이 순간적으로 치솟습니다. 여기에 MySQL까지 상주하면 그 순간 메모리가 부족해질 수 있다고 판단해, 추측 대신 <strong>실제 배포 중 메모리 사용량을 직접 측정</strong>했습니다 — DB 통합 전/후로 배포를 한 번씩 돌리면서 10초 간격으로 메모리를 기록해, 피크 시점에도 여유가 남는지 수치로 확인한 뒤 진행했습니다.</p>
+
+    <p><strong>안전장치</strong>: 혹시 모를 메모리 부족 상황에 대비해 2GB 스왑을 추가하고, <code>vm.swappiness=10</code>으로 설정해 평소엔 RAM을 우선 쓰고 정말 부족할 때만 스왑이 개입하도록 했습니다. 실제로는 스왑을 쓸 필요도 없었지만, 장애보다 "잠깐 느려지는 것"이 훨씬 나은 선택이라 안전망으로 남겨뒀습니다.</p>
+
+    <p><strong>이전 과정</strong>: <code>mysqldump</code>로 데이터를 내려받아 새 컨테이너에 복원하고, 테이블 목록과 레코드 수를 원본과 대조해 데이터 정합성을 확인한 뒤에야 애플리케이션의 DB 접속 설정을 전환했습니다.</p>
+
+    <p><strong>덤으로 발견한 문제</strong>: 배포 스크립트가 새 이미지는 받아오면서 옛 이미지는 정리하지 않아, 디스크의 <strong>97%(7.45GB)가 안 쓰는 과거 이미지</strong>로 차있던 걸 발견했습니다. 배포 스크립트 마지막 단계에 <code>docker image prune -a -f</code>를 추가해 앞으로는 배포마다 자동으로 정리되게 했습니다.</p>
+
+    <p><strong>비용 추적</strong>: Cost Explorer를 서비스/사용 유형 단위로 조회해보니, 두 번째로 큰 비용 항목이 VPC로 잡혀있었는데 실제로는 <strong>퍼블릭 IPv4 주소를 인스턴스에 할당해두는 것만으로 시간당 과금</strong>되는 요금(2024년 신설)이었습니다. 인스턴스를 줄이면서 이 비용도 함께 줄었습니다.</p>
+
+    <div class="code-tags">
+      <span class="code-tag">Docker 컨테이너 DB 통합</span>
+      <span class="code-tag">mysqldump 마이그레이션</span>
+      <span class="code-tag">배포 중 메모리 실측</span>
+      <span class="code-tag">swap 안전장치</span>
+      <span class="code-tag">Docker image lifecycle</span>
+      <span class="code-tag">AWS Cost Explorer 비용 분석</span>
+    </div>
   </div>
 </section>
 
