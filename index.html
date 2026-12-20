@@ -189,6 +189,13 @@
   }
   footer a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
 
+  @media print {
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hero-links { display: none; }
+    .screenshot-card, .stack-card, .trouble-card { break-inside: avoid; page-break-inside: avoid; }
+    .section-label { break-after: avoid; page-break-after: avoid; }
+  }
+
   @media (max-width: 720px) {
     .hero { padding: 72px 20px 56px; }
     .hero h1 { font-size: 2.1rem; }

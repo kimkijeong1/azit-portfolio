@@ -114,6 +114,14 @@
   footer { padding: 48px 24px 64px; text-align: center; color: var(--muted); font-size: 0.88rem; }
   footer a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
 
+  @media print {
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .back-link { display: none; }
+    section.tech-section { break-inside: avoid; page-break-inside: avoid; }
+    .tech-title { break-after: avoid; page-break-after: avoid; }
+    .code-tags, .timeline { break-inside: avoid; page-break-inside: avoid; }
+  }
+
   @media (max-width: 720px) {
     .top { padding: 40px 20px 28px; }
     .top h1 { font-size: 1.5rem; }

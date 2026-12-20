@@ -118,6 +118,14 @@
   }
   footer a { color: var(--accent-dark); text-decoration: none; font-weight: 600; }
 
+  @media print {
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .back-link { display: none; }
+    section.plan-section { break-inside: avoid; page-break-inside: avoid; }
+    .plan-title { break-after: avoid; page-break-after: avoid; }
+    .why-box { break-inside: avoid; page-break-inside: avoid; }
+  }
+
   @media (max-width: 720px) {
     .top { padding: 40px 20px 28px; }
     .top h1 { font-size: 1.6rem; }
